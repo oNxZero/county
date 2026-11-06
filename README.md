@@ -1,27 +1,14 @@
-# ⏳ County: Terminal Countdown Timer
+# County
 
-> **A simple, zero-dependency countdown timer for your terminal.**
+Terminal countdown timer with large ASCII digits. Runs on Python 3.6+ without extra packages. Supports pause, reset, and five-minute adjustments.
 
-![Python](https://img.shields.io/badge/Python-3.6%2B-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
-
-I needed a big, readable timer for the terminal without dealing with GUI bloat or installing weird dependencies. **County** is just a simple Python script that displays a countdown in large ASCII digits.
-
-It works out of the box on Windows, Mac, and Linux. It also flashes colors when you add or remove time so you have visual confirmation that your input registered.
-
----
-
-## 📸 Demo
+## Demo
 
 <p align="center">
   <img src="./assets/demo.gif" alt="Demo">
 </p>
 
----
-
-## 🎯 What it does
+## What it does
 
 * **Big Display:** Shows the time in large ASCII characters.
 * **Visual Feedback:** Flashes **Green** when you add time and **Red** when you remove it.
@@ -29,20 +16,9 @@ It works out of the box on Windows, Mac, and Linux. It also flashes colors when 
 * **Intervals:** Gives a quick red flash every 30 minutes to help you keep track of long durations.
 * **Safety:** It won't let you add time past the original duration (no overruns).
 
----
+## Installation
 
-## ✨ Why use this?
-
-* **No PIP Install:** It uses standard Python libraries only. Just download the script and run it.
-* **No Flicker:** I spent some time fixing the rendering so the cursor hides properly and the text doesn't strobe.
-* **Flexible Input:** It understands inputs like `60`, `60:00`, or `01:00:00`.
-* **Cross-Platform:** I added specific handling for Windows CMD so the colors work properly there too.
-
----
-
-## 🚀 Installation
-
-Since there are no external dependencies, you just need the file.
+Requires Python 3.6 or newer.
 
     # Clone the repository
     git clone https://github.com/oNxZero/county.git
@@ -53,12 +29,10 @@ Since there are no external dependencies, you just need the file.
     # Make executable (optional, Linux/macOS)
     chmod +x county.py
 
----
-
-## 📖 Usage
+## Usage
 
 ### Interactive Mode
-Just run the script. It'll show an intro screen and ask you how long the timer should be.
+Run the script and enter a duration.
 
     python county.py
 
@@ -90,9 +64,7 @@ python3 county.py -h
       county -d 10:00
       county --duration 01:30:00
 
----
-
-## 🎮 Controls
+## Controls
 
 Make sure the terminal window is focused, then use these keys:
 
@@ -104,11 +76,9 @@ Make sure the terminal window is focused, then use these keys:
 | **[R]** | **Reset** | Resets the timer back to the start. |
 | **[ESC]** | **Quit** | Closes the script. |
 
----
+## Configuration
 
-## ⚙️ Configuration
-
-Want to tweak the settings? Just open `county.py` and edit the constants at the top:
+Settings are constants at the top of `county.py`:
 
     FLASH_LAST_SECONDS = 5 * 60      # Start flashing panic mode at 5 minutes
     RED_INTERVAL = 30 * 60           # Flash red every 30 minutes
@@ -122,8 +92,6 @@ If you want to change the font, I generated the current one using **ANSI Shadow*
 * **Generator:** [patorjk.com/software/taag](https://patorjk.com/software/taag/#p=display&f=ANSI+Shadow&t=s&x=none&v=4&h=4&w=80&we=false)
 * **Font Used:** ANSI Shadow
 
----
-
-## 📜 License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
