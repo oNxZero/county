@@ -1,96 +1,79 @@
+<div align="center">
+
 # County
 
-Terminal countdown timer with large ASCII digits. Runs on Python 3.6+ without extra packages. Supports pause, reset, and five-minute adjustments.
+**A countdown with big digits in your terminal**
 
-## Demo
+<img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&labelColor=0d1b2a&logo=python&logoColor=white" alt="Python 3">
+<img src="https://img.shields.io/badge/Libraries-none%20needed-2f855a?style=for-the-badge&labelColor=0d1b2a" alt="No libraries needed">
+<img src="https://img.shields.io/badge/Linux-tested-c05621?style=for-the-badge&labelColor=0d1b2a&logo=linux&logoColor=white" alt="Tested on Linux">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-c53030?style=for-the-badge&labelColor=0d1b2a" alt="MIT license"></a>
 
-<p align="center">
-  <img src="./assets/demo.gif" alt="Demo">
-</p>
+<img src="./assets/demo.gif" alt="County counting down, paused, and flashing red at the end" width="100%">
+
+[Install](#install) · [Usage](#usage) · [Controls](#controls) · [Settings](#settings)
+
+</div>
 
 ## What it does
 
-* **Big Display:** Shows the time in large ASCII characters.
-* **Visual Feedback:** Flashes **Green** when you add time and **Red** when you remove it.
-* **Panic Mode:** The whole timer flashes Red/White when there are less than 10 minutes left.
-* **Intervals:** Gives a quick red flash every 30 minutes to help you keep track of long durations.
-* **Safety:** It won't let you add time past the original duration (no overruns).
+| | |
+|---|---|
+| **Big digits** | Easy to read from across the room |
+| **Shows the end** | A line for the time that is left, and the time of day when it will be over |
+| **Flashes** | Green when you add time and red when you take some away. Once every 30 minutes too, and in the last fifth of the time (5 minutes at most) |
+| **Tells you** | When the time is up it flashes red and sends a message to your desktop |
+| **Your colours** | Uses the colours of your terminal. On a [Caelestia](https://github.com/caelestia-dots/shell) desktop it follows the wallpaper |
 
-## Installation
+## Install
 
-Requires Python 3.6 or newer.
+```bash
+git clone https://github.com/oNxZero/county.git
+cd county
+python3 county.py
+```
 
-    # Clone the repository
-    git clone https://github.com/oNxZero/county.git
+To start it from everywhere with `county`:
 
-    # Enter the directory
-    cd county
+```bash
+sudo install -m755 county.py /usr/local/bin/county
+```
 
-    # Make executable (optional, Linux/macOS)
-    chmod +x county.py
+> [!NOTE]
+> Made and tested on Linux. There is code for Windows in it, but nobody has tried that yet. The message on the desktop needs `notify-send`.
 
 ## Usage
 
-### Interactive Mode
-Run the script and enter a duration.
-
-    python county.py
-
-### Fast-Start (CLI Flags)
-Skip the intro and start the timer immediately.
-
-    # Start a 60-minute timer
-    python county.py -d 60:00
-
-    # Start a 1-hour, 30-minute timer
-    python county.py --duration 01:30:00
-
-### Command Line Help
-You can see all options right in the terminal:
-
 ```bash
-python3 county.py -h
+county              # asks for the time
+county 25m
+county 1h30m
+county 10:00
+county -d 01:30:00
 ```
-    Usage:
-      county [-d DURATION]
-      county -h | --help
 
-    Flags:
-      -d,  --duration TIME    Start immediately with specific duration (HH:MM:SS or MM:SS)
-      -h,  --help             Show this help and exit
-
-    Examples:
-      county
-      county -d 10:00
-      county --duration 01:30:00
+A number alone means seconds. 99:59:59 is the most.
 
 ## Controls
 
-Make sure the terminal window is focused, then use these keys:
+| Key | |
+|:---:|---|
+| <kbd>↑</kbd> <kbd>↓</kbd> | Add or take away 5 minutes, never more than the time you started with |
+| <kbd>Space</kbd> | Pause or resume |
+| <kbd>R</kbd> | Start over |
+| <kbd>Q</kbd> | Quit |
 
-| Key | Action | Description |
-| :--- | :--- | :--- |
-| **[UP]** | **+5 Minutes** | Adds time. Screen flashes green. |
-| **[DOWN]** | **-5 Minutes** | Removes time. Screen flashes red. |
-| **[SPACE]** | **Pause / Resume** | Pauses the timer and shows a banner. |
-| **[R]** | **Reset** | Resets the timer back to the start. |
-| **[ESC]** | **Quit** | Closes the script. |
+## Settings
 
-## Configuration
+These are at the top of `county.py`:
 
-Settings are constants at the top of `county.py`:
+| Name | | Normally |
+|---|---|---|
+| `FLASH_AT_MOST` | The longest time it flashes at the end | 5 minutes |
+| `RED_INTERVAL` | How often it flashes red once | 30 minutes |
+| `ADJUST_STEP` | What the arrow keys add or take away | 5 minutes |
 
-    FLASH_LAST_SECONDS = 5 * 60      # Start flashing panic mode at 5 minutes
-    RED_INTERVAL = 30 * 60           # Flash red every 30 minutes
-    ADJUST_STEP = 5 * 60             # Time to add/remove on keypress (seconds)
-    SPEED = 1.0                      # 1.0 = real time (increase to test/debug)
-    FLASH_FEEDBACK_DURATION = 0.5    # How long the screen flashes color on input
-
-### Customizing ASCII Art
-If you want to change the font, I generated the current one using **ANSI Shadow**. You can grab new ASCII strings here and paste them into the `DIGITS` variable in the script:
-
-* **Generator:** [patorjk.com/software/taag](https://patorjk.com/software/taag/#p=display&f=ANSI+Shadow&t=s&x=none&v=4&h=4&w=80&we=false)
-* **Font Used:** ANSI Shadow
+The letters are the font [ANSI Shadow](https://patorjk.com/software/taag/#p=display&f=ANSI%20Shadow).
 
 ## License
 
